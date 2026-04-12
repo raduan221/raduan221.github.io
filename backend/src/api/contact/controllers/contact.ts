@@ -1,9 +1,22 @@
 import type { Core } from '@strapi/strapi';
 
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailRegex =
+  /^(?=.{1,254}$)(?=.{1,64}@)[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/;
+
+type ContactSubmitContext = {
+  request: {
+    body?: {
+      name?: unknown;
+      email?: unknown;
+      message?: unknown;
+    };
+  };
+  badRequest: (message: string) => unknown;
+  send: (body: unknown) => unknown;
+};
 
 export default {
-  async submit(ctx: any) {
+  async submit(ctx: ContactSubmitContext) {
     const { name, email, message } = ctx.request.body || {};
 
     if (!name || typeof name !== 'string' || name.trim().length < 2 || name.trim().length > 80) {

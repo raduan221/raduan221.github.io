@@ -91,7 +91,7 @@ docker run --name rastthack-postgres \
 ## 2) Backend (Strapi)
 
 ```bash
-cd /home/runner/work/raduan221.github.io/raduan221.github.io/backend
+cd backend
 cp .env.example .env
 npm install
 npm run develop
@@ -112,7 +112,7 @@ In Strapi Admin:
 ## 3) Frontend (Next.js)
 
 ```bash
-cd /home/runner/work/raduan221.github.io/raduan221.github.io/frontend
+cd frontend
 cp .env.example .env.local
 npm install
 npm run dev
@@ -211,4 +211,3 @@ Included:
 - Use read-only API tokens in frontend
 - Enable backups for PostgreSQL
 - Add monitoring/logging (PM2, uptime probes, alerting)
-

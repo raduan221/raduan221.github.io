@@ -20,7 +20,8 @@ async function fetchFromStrapi<T>(path: string): Promise<T> {
     }
 
     return response.json() as Promise<T>;
-  } catch {
+  } catch (error) {
+    console.error(`Strapi fetch fallback for ${path}`, error);
     return { data: [] } as T;
   }
 }
