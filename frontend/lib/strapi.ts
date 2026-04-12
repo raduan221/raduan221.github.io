@@ -65,8 +65,35 @@ export async function submitContactMessage(payload: {
 
   if (!response.ok) {
     const error = await response.json().catch(() => null);
-    throw new Error(error?.error?.message || 'Unable to send message.');
+    const message = resolveContactErrorMessage(error);
+    throw new Error(message);
   }
 
   return response.json();
+}
+
+function resolveContactErrorMessage(error: unknown) {
+  if (typeof error !== 'object' || error === null) {
+    return 'Unable to send message.';
+  }
+
+  const parsed = error as {
+    error?: { message?: unknown };
+    message?: unknown;
+    data?: { message?: unknown };
+  };
+
+  if (typeof parsed.error?.message === 'string' && parsed.error.message) {
+    return parsed.error.message;
+  }
+
+  if (typeof parsed.message === 'string' && parsed.message) {
+    return parsed.message;
+  }
+
+  if (typeof parsed.data?.message === 'string' && parsed.data.message) {
+    return parsed.data.message;
+  }
+
+  return 'Unable to send message.';
 }
