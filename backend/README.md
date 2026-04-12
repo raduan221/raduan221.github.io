@@ -32,6 +32,18 @@ npm run build
 yarn build
 ```
 
+### Sample seed data (optional)
+
+To preload sample portfolio content (skills, projects, blog posts, experience), set:
+
+```bash
+SEED_SAMPLE_DATA=true
+```
+
+in `.env` before running `npm run develop` or `npm run start`.
+
+Seeding runs only when each target collection is empty, so existing content is not overwritten.
+
 ## ⚙️ Deployment
 
 Strapi gives you many possible deployment options for your project including [Strapi Cloud](https://cloud.strapi.io). Browse the [deployment section of the documentation](https://docs.strapi.io/dev-docs/deployment) to find the best solution for your use case.
